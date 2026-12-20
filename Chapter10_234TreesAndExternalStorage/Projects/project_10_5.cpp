@@ -201,9 +201,6 @@ class Tree234 {
                         parent->connectChild(1, newNode);
                         parent->connectChild(0, thisNode);
                     } else {
-                        // split(parent, rightItem);
-                        // parent = thisNode->getParent();
-                        // childPos = parent->findChildPos(thisNode);
 
                         DataItem* tempRightItem = parent->removeItem();
                         Node* rightParent = new Node();
@@ -335,66 +332,23 @@ class Tree234 {
         }
 };
 
-class Tree234App {
-    public:
-        static void main() {
-            // long value;
-            int count = 1000;
-            for (int i = 0; i < count; i++) {
-                Tree234* theTree = new Tree234();
-                srand(unsigned(time(0)));
-                int j = (rand() % 1000) + 1;
-                cout << j << " elements" << endl;
-                for (int k = 0; k < j; k++) {
-                    int num = (rand() % 1000) + 1;
-                    cout << num << " ";
-                    theTree->insert(num);
-                }
-                cout << endl << endl;
-                theTree->displayElems();
-                cout << endl << endl;
-                theTree->displayTree();
-                delete theTree;
-            }
-            cout << endl;
-            // theTree->displayTree();
-            
-            // while (true) {
-            //     cout << "Enter first letter of ";
-            //     cout << "show, insert of find: ";
-
-            //     char choice;
-            //     cin >> choice;
-
-            //     switch(choice) {
-            //         case 's':
-            //             theTree->displayTree();
-            //             break;
-            //         case 'i':
-            //             cout << "Enter value to insert: ";
-            //             cin >> value;
-            //             theTree->insert(value);
-            //             break;
-            //         case 'f': {
-            //             cout << "Enter value to find: ";
-            //             cin >> value;
-            //             int found = theTree->find(value);
-            //             if (found != -1)
-            //                 cout << "Found " << value << endl;
-            //             else {
-            //                 cout << "Could not find " << value << endl;
-            //                 break;
-            //             }
-            //             break;
-            //         }
-            //         default:
-            //             cout << "Ivalid entry\n";
-            //     }
-            // }
-        }
-};
-
 int main() {
-    Tree234App::main();
-    return 0;
+    int count = 1000;
+    for (int i = 0; i < count; i++) {
+        Tree234* theTree = new Tree234();
+        srand(unsigned(time(0)));
+        int j = (rand() % 1000) + 1;
+        cout << j << " elements" << endl;
+        for (int k = 0; k < j; k++) {
+            int num = (rand() % 1000) + 1;
+            cout << num << " ";
+            theTree->insert(num);
+        }
+        cout << endl << endl;
+        theTree->displayElems();
+        cout << endl << endl;
+        theTree->displayTree();
+        delete theTree;
+    }
+    cout << endl;
 }
